@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# Answer-engine SEARCH crawlers — keep allowed (this is how you get cited in AI answers)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: bingbot
+Allow: /
+
+# Model-TRAINING crawlers — allowed by default (builds brand familiarity in LLMs).
+# To opt OUT of training, replace each "Allow: /" below with "Disallow: /".
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://transformation.thinklangrand.com/sitemap.xml

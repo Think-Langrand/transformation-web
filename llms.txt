@@ -1,0 +1,35 @@
+# Langrand Transformation
+
+> Langrand Transformation is a senior advisory and design practice using strategic foresight, systems design and transition design to help leaders navigate complex change and prepare for futures still taking shape.
+
+Core areas: strategic foresight, systems design, transition design, future-back strategy, AI-era organizational change, healthcare and care-model futures, workforce design, experience strategy and futures prototyping. Case studies span academic medicine, care delivery, workforce design and experience strategy.
+
+## Key pages
+- [What we do](https://transformation.thinklangrand.com/what-we-do.html): Services and engagement approach.
+- [The work](https://transformation.thinklangrand.com/work.html): Selected case studies and outcomes.
+- [About](https://transformation.thinklangrand.com/about.html): The team and how we work.
+- [What's emerging](https://transformation.thinklangrand.com/whats-emerging.html): Published thinking, future artifacts and change drivers.
+- [Change Drivers](https://transformation.thinklangrand.com/change-drivers.html): A library of domain-neutral structural forces reshaping how organizations plan, build and adapt.
+- [Artifacts from the Future](https://transformation.thinklangrand.com/future-artifacts.html): Original speculative objects that make possible healthcare futures (2032–2045) tangible. Volume 01 — Healthcare.
+- [FAQ](https://transformation.thinklangrand.com/faq.html): Plain-language answers on foresight, systems design and transition design.
+- [Speaking](https://transformation.thinklangrand.com/speaking.html): Keynotes, lectures and panels.
+- [Work with us](https://transformation.thinklangrand.com/work-with-us.html): Advisory, sessions and engagement options.
+- [Sessions](https://transformation.thinklangrand.com/sessions.html): Facilitated working sessions and capability-building workshops.
+- [Executive advisory](https://transformation.thinklangrand.com/advisory.html): Confidential, senior strategic counsel for leaders making high-stakes decisions under uncertainty — strategic advisory, signal briefings, board counsel and futurist-in-residence relationships.
+- [Consulting projects](https://transformation.thinklangrand.com/consulting.html): The core of the practice — custom projects spanning future-ready strategy, systems and operating model design, new value and experience design, transition and adoption design, and vision co-creation.
+- [Contact](https://transformation.thinklangrand.com/contact.html): How to start a conversation.
+
+## Selected writing
+- [Weird Futures of Care](https://transformation.thinklangrand.com/weird-futures-of-care.html): Essay first published in Compass, the journal of the Association of Professional Futurists.
+- [The Eight Rules of Foresight Club](https://transformation.thinklangrand.com/eight-rules-of-foresight-club.html): Essay originally published by Houston Foresight.
+
+## Artifacts from the Future (Vol. 01 — Healthcare)
+> Original design-fiction objects from healthcare's near future, each pairing a speculative artifact with the strategic question it raises for leaders. Unique source material created by Langrand Transformation.
+- [Healthee's](https://transformation.thinklangrand.com/artifact-healthees.html)
+- [DxROP At-Home Diagnostic Kit](https://transformation.thinklangrand.com/artifact-dxrop-kit.html)
+- [Digital Twin Patient Guide](https://transformation.thinklangrand.com/artifact-digital-twin.html)
+- [LifeCare Labs Prenatal Kit](https://transformation.thinklangrand.com/artifact-lifecare-kit.html)
+- [Organ Re-Engineering Notebook](https://transformation.thinklangrand.com/artifact-organ-notebook.html)
+- [DNT Anti-AI Patient Gown](https://transformation.thinklangrand.com/artifact-dnt-gown.html)
+- [End-of-Life Imprint Kit](https://transformation.thinklangrand.com/artifact-eol-kit.html)
+- [Inhalo Bio-Based Air Filter](https://transformation.thinklangrand.com/artifact-inhalo-filter.html)
