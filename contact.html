@@ -91,6 +91,9 @@
   background:var(--blue); border:none; border-radius:10px; padding:.9rem 1.5rem; cursor:pointer;
   transition:background .25s ease, gap .25s ease; }
 .cf-submit:hover{ background:var(--blue-deep); gap:.95rem; }
+.cf-submit[disabled]{ opacity:.6; cursor:default; }
+.cf-error{ margin:1rem 0 0; font-size:.92rem; line-height:1.5; color:#9a1b1b; }
+.cf-error a{ color:inherit; border-bottom:1px solid currentColor; text-decoration:none; }
 .cf-direct{ margin:1.4rem 0 0; font-size:.95rem; color:var(--ink-3); }
 .cf-direct a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule); }
 .cf-direct a:hover{ border-bottom-color:var(--ink); }
@@ -350,15 +353,69 @@
     el.href = 'mailto:' + addr + (subj ? ('?subject=' + encodeURIComponent(subj)) : '');
     if(!el.textContent.trim()){ el.textContent = addr; }
   });
-  // form — in-place confirmation (wire to a backend before launch to deliver messages)
+  // form — submit to HubSpot Forms API, then show in-place confirmation
   (function(){
     var form = document.getElementById('contactForm'), sent = document.getElementById('formSent');
     if(!form) return;
+
+    var PORTAL_ID = '2187392';
+    var FORM_GUID = 'e98995f0-4359-4cca-9c00-f1975a9591f0';
+    var ENDPOINT  = 'https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL_ID + '/' + FORM_GUID;
+    var FIELD_NAMES = ['firstname','lastname','email','company','jobtitle','contact_reason','message','contact_optin'];
+
+    function getCookie(name){
+      var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return m ? m.pop() : '';
+    }
+
+    // inline error node (avoids browser alert; matches the form's design language)
+    var errBox = document.createElement('p');
+    errBox.className = 'cf-error';
+    errBox.setAttribute('role', 'alert');
+    errBox.hidden = true;
+
+    function showError(){
+      errBox.innerHTML = 'Sorry — something went wrong sending your note. Please email ' +
+        '<a href="mailto:transformation@thinklangrand.com">transformation@thinklangrand.com</a> directly.';
+      errBox.hidden = false;
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var hp = form.elements['website']; if(hp && hp.value !== ''){ return; }   // honeypot
       if(!form.checkValidity()){ form.reportValidity(); return; }
-      form.hidden = true; sent.hidden = false; sent.focus();
+
+      errBox.hidden = true;
+      var btn = form.querySelector('.cf-submit');
+      if(btn){ btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+
+      var fields = FIELD_NAMES.map(function(n){
+        var el = form.elements[n];
+        if(!el) return null;
+        var v = el.type === 'checkbox' ? (el.checked ? 'true' : 'false') : el.value;
+        return { name: n, value: v };
+      }).filter(function(f){ return f && f.value !== ''; });
+
+      var payload = {
+        fields: fields,
+        context: { pageUri: window.location.href, pageName: document.title }
+      };
+      var hutk = getCookie('hubspotutk');
+      if(hutk){ payload.context.hutk = hutk; }
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if(!res.ok){ throw new Error('HubSpot submit failed: ' + res.status); }
+        form.hidden = true; sent.hidden = false; sent.focus();
+      }).catch(function(err){
+        if(window.console){ console.error(err); }
+        if(btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
+        if(!errBox.parentNode){ form.appendChild(errBox); }
+        showError();
+      });
     });
   })();
 </script>
