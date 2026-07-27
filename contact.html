@@ -410,6 +410,26 @@
       }).then(function(res){
         if(!res.ok){ throw new Error('HubSpot submit failed: ' + res.status); }
         form.hidden = true; sent.hidden = false; sent.focus();
+        // Notify tracking that the form was submitted, mirroring the hsFormCallback
+        // event an embedded HubSpot form would emit. Post to this window (for the
+        // Newfangled Insight Engine or any same-page listener) and, only when actually
+        // embedded, to the parent frame (guard avoids a postMessage self-loop when this
+        // page is top-level).
+        try {
+          // Shape must match a real HubSpot embedded form's onFormSubmit callback:
+          // eventName 'onFormSubmit' and `data` as the array of {name,value} fields.
+          // Newfangled's Insight Engine (loaded on this page) keys on exactly this —
+          // it checks event.data.eventName === 'onFormSubmit' and reads event.data.data,
+          // using a `form_name` field (or event.data.id) as the form's display name.
+          var hsMsg = {
+            type: 'hsFormCallback',
+            eventName: 'onFormSubmit',
+            id: FORM_GUID,
+            data: fields.concat([{ name: 'form_name', value: 'Transformation Contact' }])
+          };
+          window.postMessage(hsMsg, '*');
+          if(window.parent && window.parent !== window){ window.parent.postMessage(hsMsg, '*'); }
+        } catch(e) { /* cross-origin parent access can throw; ignore */ }
       }).catch(function(err){
         if(window.console){ console.error(err); }
         if(btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
