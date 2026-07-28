@@ -538,10 +538,7 @@ body.is-deep .year-pill{ background:#3548E8; color:#fff; }
     if(au){ au.addEventListener('ended',function(){ btn.classList.remove('playing'); }); }
   });
 
-  /* mobile nav */
-  var tg=document.querySelector('.nav-toggle'), m=document.getElementById('mobileMenu');
-  if(tg&&m){ tg.addEventListener('click',function(){ var o=tg.getAttribute('aria-expanded')==='true';
-    tg.setAttribute('aria-expanded',o?'false':'true'); m.classList.toggle('is-open',!o); }); }
+  /* mobile nav is owned by the shared handler in tectonic.js (an inline copy here double-toggled and left the menu dead) */
 })();
 </script>
 <script>

@@ -901,3 +901,36 @@ footer{
 /* Nav wordmark — Transformation mark, sole clickable logo, derived from --lg-h * --tf-ratio */
 .tf-nav-mark{ display:block; line-height:0; }
 .tf-nav-mark svg{ display:block; height:calc(var(--lg-h) * var(--tf-ratio)); width:auto; }
+
+/* ── Print / Save-as-PDF ──────────────────────────────────────────────────
+   The blue "takeover on scroll" is a position:fixed; inset:0 overlay whose
+   scrolled state gets frozen into inline styles at print time; the content
+   below it (.cs-stack-cover) only survives on screen via z-index stacking.
+   Under print pagination that relationship collapses and everything after the
+   takeover prints blank. Neutralize the fixed/overflow/height choreography and
+   drop everything back into normal flow so the whole page prints. */
+@media print {
+  /* Take the takeover and its viewport-height neighbors out of fixed layout */
+  .cs-takeover,
+  .cs-bold-spacer,
+  .cs-stack-cover {
+    position:static !important;
+    inset:auto !important;
+    overflow:visible !important;
+    transform:none !important;
+    will-change:auto !important;
+    z-index:auto !important;
+    min-height:0 !important;
+    height:auto !important;
+  }
+  /* Hide the decorative blue fill so it can't paint over the question/content */
+  .cs-takeover-fill { display:none !important; }
+  /* The question text and everything below must be visible and in flow */
+  .cs-takeover-content {
+    position:static !important;
+    opacity:1 !important;
+  }
+  .cs-question-text { transform:none !important; color:var(--blue) !important; }
+  /* Avoid awkward breaks immediately after the question */
+  .cs-stack-cover { break-before:auto; }
+}
