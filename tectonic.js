@@ -147,6 +147,10 @@ window.__tj=1;
     if(!spacer || !takeover) return;
     var content = takeover.querySelector('.cs-takeover-content');
     var ticking = false;
+    // Scroll fraction over which the blue rises 0→100% (and the question fades
+    // in). Larger = a slower, more readable takeover that doesn't cover the
+    // text below so fast.
+    var RISE = 0.30;
     function clamp(v){ return Math.max(0, Math.min(1, v)); }
     function update(){
       var rect = spacer.getBoundingClientRect();
@@ -159,9 +163,9 @@ window.__tj=1;
         ticking = false; return;
       }
       var t = clamp((vh - rect.top) / (vh + h));
-      var fillH = (t < 0.18) ? (t / 0.18) * 100 : 100;   // rise fast, then hold full
+      var fillH = (t < RISE) ? (t / RISE) * 100 : 100;   // rise gradually, then hold full
       takeover.style.setProperty('--cs-fill', fillH + '%');
-      if(content) content.style.opacity = clamp(t / 0.18);
+      if(content) content.style.opacity = clamp(t / RISE);
       takeover.classList.toggle('is-revealed', t > 0.04);
       ticking = false;
     }

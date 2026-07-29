@@ -628,6 +628,40 @@
     text-wrap:pretty;
   }
   .situations-cta{ margin-top:2.6rem; align-self:flex-start; }
+
+  /* ── Print / Save-as-PDF ────────────────────────────────────────────────
+     Same problem as the case-study takeover, but the home page's version adds
+     transform + mask-image and a fixed warp strip / sticky situations panel.
+     Neutralize all of it so the page prints top-to-bottom instead of blank. */
+  @media print {
+    .blue-takeover,
+    .situations-bg,
+    #practice,
+    section.hero,
+    section.bold-spacer {
+      position:static !important;
+      inset:auto !important;
+      overflow:visible !important;
+      transform:none !important;
+      will-change:auto !important;
+      z-index:auto !important;
+      min-height:0 !important;
+      height:auto !important;
+    }
+    /* Hide the decorative layers so they can't paint over text */
+    .blue-takeover-fill,
+    .hero-image-fixed,
+    #warpCanvas,
+    .situations-bg video { display:none !important; }
+    /* Statement + below-content must be visible and in flow */
+    .blue-takeover-content {
+      position:static !important;
+      opacity:1 !important;
+      -webkit-mask-image:none !important;
+              mask-image:none !important;
+    }
+    .bold-list { color:var(--blue) !important; }
+  }
 </style>
 <!-- analytics: GA4 + HubSpot (injected) -->
 <!-- Google tag (gtag.js) -->
@@ -1192,15 +1226,17 @@
     }
 
     // scroll-driven speed, eased toward target each frame
-    var IDLE = 0.0016, MAX = 0.020;
-    var STREAK_IDLE = 0.015, STREAK_MAX = 0.92;
+    var IDLE = 0.0016, MAX = 0.052;
+    var STREAK_IDLE = 0.015, STREAK_MAX = 0.97;
     var target = IDLE, speed = IDLE;
     var streakTarget = STREAK_IDLE, streak = STREAK_IDLE;
     window.__warpSetTarget = function(p){
       p = Math.max(0, Math.min(1, p));
       target = IDLE + (MAX - IDLE) * p;
-      // ease-in (p²) so they read as points at first, then stretch into long streaks
-      streakTarget = STREAK_IDLE + (STREAK_MAX - STREAK_IDLE) * (p * p);
+      // ramp the streak early and hard (~p^0.6) so the stars visibly stretch
+      // into warp lines within the short window before the strip fades out.
+      var e = Math.pow(p, 0.6);
+      streakTarget = STREAK_IDLE + (STREAK_MAX - STREAK_IDLE) * e;
     };
 
     function neb(x, y, r, col){
@@ -1229,8 +1265,8 @@
 
     function draw(){
       paintBackground();
-      speed  += (target - speed) * 0.06;
-      streak += (streakTarget - streak) * 0.08;
+      speed  += (target - speed) * 0.09;
+      streak += (streakTarget - streak) * 0.13;
 
       for(var i = 0; i < stars.length; i++){
         var s = stars[i];
@@ -1408,7 +1444,10 @@
     // takeover is rising and the strip is about to fade.
     function updateWarp(){
       var scrollY = window.scrollY || window.pageYOffset;
-      var p = clamp(scrollY / (window.innerHeight * 0.9));
+      // Reach full warp within the first ~third of a viewport of scroll, so the
+      // streak peaks *before* the strip fades out (~20% scroll) — giving the
+      // brief "stars stretch into lines, then gone" burst.
+      var p = clamp(scrollY / (window.innerHeight * 0.35));
       if(window.__warpSetTarget) window.__warpSetTarget(p);
     }
 
@@ -1434,20 +1473,8 @@
     setTimeout(update, 50);
   })();
 
-  // reveal cap-visuals on scroll
-  (function(){
-    var visuals = document.querySelectorAll('.cap-visual');
-    if(!visuals.length) return;
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold:.25 });
-    visuals.forEach(function(v){ io.observe(v); });
-  })();
+  // (removed a dead .cap-visual IntersectionObserver — index.html has no
+  //  .cap-visual elements, and tectonic.js already observes them site-wide.)
 
   // work slider — same behavior as the press slider below
   (function(){
@@ -1516,25 +1543,9 @@
     });
   })();
 
-  // Mobile hamburger menu
-  (function(){
-    var toggle = document.querySelector('.nav-toggle');
-    var menu   = document.getElementById('mobileMenu');
-    if(!toggle || !menu) return;
-    function close(){
-      menu.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
-    }
-    toggle.addEventListener('click', function(){
-      var open = menu.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 960) close(); }, { passive:true });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-  })();
+  // Mobile hamburger menu is owned by the shared handler in tectonic.js
+  // (an inline duplicate here fired the toggle twice, cancelling itself out).
+
   // Situations backdrop — only visible while the section is on screen,
   // so the fixed video can't bleed through the hero / upper sections
   (function(){
